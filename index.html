@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets - U</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #ff4d4d;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+        }
+        
+        .table-container {
+            width: 90%;
+            max-width: 1200px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(30, 30, 30, 0.8);
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.3);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background-color: rgba(255, 77, 77, 0.2);
+            color: #ff4d4d;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 77, 77, 0.1);
+        }
+        
+        .word-cell {
+            cursor: pointer;
+            font-weight: bold;
+            color: #ff9999;
+            transition: color 0.3s;
+        }
+        
+        .word-cell:hover {
+            color: #ffffff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+        
+        .image-container {
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        
+        .red-flag-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: hueGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes hueGlow {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+                box-shadow: 0 0 5px rgba(255, 77, 77, 0.5);
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(150%);
+                box-shadow: 0 0 15px rgba(77, 255, 77, 0.7);
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(100%);
+                box-shadow: 0 0 10px rgba(77, 77, 255, 0.6);
+            }
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            width: 20px;
+            height: 20px;
+            background-color: transparent;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .speaking-male {
+            background-color: #4d9fff;
+            animation: pulse 1s infinite;
+        }
+        
+        .speaking-female {
+            background-color: #ff4d9f;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(77, 159, 255, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(77, 159, 255, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(77, 159, 255, 0);
+            }
+        }
+        
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #ff6666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Red Flag Alphabets - U</h1>
+    
+    <div class="controls">
+        <button id="maleVoiceBtn">Gamitin ang Lalaking Boses</button>
+        <button id="femaleVoiceBtn">Gamitin ang Babaying Boses</button>
+    </div>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Bilang</th>
+                    <th>Salita/Parirala</th>
+                    <th>Larawan</th>
+                    <th>Boses</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td class="word-cell" data-text="Uwi">Uwi</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/uwi123/80/80.jpg" alt="Uwi" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="word-cell" data-text="Uncertainty">Uncertainty</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/uncertainty456/80/80.jpg" alt="Uncertainty" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="word-cell" data-text="Utak">Utak</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/utak789/80/80.jpg" alt="Utak" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="word-cell" data-text="Umiyak">Umiyak</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/umiyak012/80/80.jpg" alt="Umiyak" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="word-cell" data-text="Unfriend">Unfriend</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/unfriend345/80/80.jpg" alt="Unfriend" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td class="word-cell" data-text="Ugly">Ugly</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/ugly678/80/80.jpg" alt="Ugly" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="word-cell" data-text="Unahan matalo">Unahan matalo</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/unahan901/80/80.jpg" alt="Unahan matalo" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="word-cell" data-text="Uwi may iba nayan">Uwi may iba nayan</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/uwiiba234/80/80.jpg" alt="Uwi may iba nayan" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td class="word-cell" data-text="Ulitin ang break up">Ulitin ang break up</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/breakup567/80/80.jpg" alt="Ulitin ang break up" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td class="word-cell" data-text="Ulitin ang katangahan">Ulitin ang katangahan</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/katangahan890/80/80.jpg" alt="Ulitin ang katangahan" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td class="word-cell" data-text="Ulitin na sirang utak">Ulitin na sirang utak</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/sirangutak123/80/80.jpg" alt="Ulitin na sirang utak" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td class="word-cell" data-text="Unfix">Unfix</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/unfix456/80/80.jpg" alt="Unfix" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td class="word-cell" data-text="Unfaithful">Unfaithful</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/unfaithful789/80/80.jpg" alt="Unfaithful" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td class="word-cell" data-text="Utak ego wasak">Utak ego wasak</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/utakwasa012/80/80.jpg" alt="Utak ego wasak" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td class="word-cell" data-text="Utak illogical tanga">Utak illogical tanga</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/utakilog345/80/80.jpg" alt="Utak illogical tanga" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td class="word-cell" data-text="Uhaw">Uhaw</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/uhaw678/80/80.jpg" alt="Uhaw" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td class="word-cell" data-text="Umuusad pero hindi nakakamove on tanga">Umuusad pero hindi nakakamove on tanga</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/umuusad901/80/80.jpg" alt="Umuusad pero hindi nakakamove on tanga" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td class="word-cell" data-text="Ulan">Ulan</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/ulan234/80/80.jpg" alt="Ulan" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td class="word-cell" data-text="Utak walang pasensya hindi nyako hinintay">Utak walang pasensya hindi nyako hinintay</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/utakpasensya567/80/80.jpg" alt="Utak walang pasensya hindi nyako hinintay" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td class="word-cell" data-text="Urong sulong pero tanga sa huli">Urong sulong pero tanga sa huli</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/urongsulong890/80/80.jpg" alt="Urong sulong pero tanga sa huli" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td class="word-cell" data-text="Uncapable hindi kampante">Uncapable hindi kampante</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/uncapable123/80/80.jpg" alt="Uncapable hindi kampante" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td class="word-cell" data-text="Uwi tanga pangit ugali">Uwi tanga pangit ugali</td>
+                    <td>
+                        <div class="image-container">
+                            <img src="https://picsum.photos/seed/uwitanga456/80/80.jpg" alt="Uwi tanga pangit ugali" class="red-flag-image">
+                        </div>
+                    </td>
+                    <td><span class="voice-indicator"></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Check if browser supports speech synthesis
+        if ('speechSynthesis' in window) {
+            const synth = window.speechSynthesis;
+            let selectedVoice = null;
+            let maleVoice = null;
+            let femaleVoice = null;
+            
+            // Load voices
+            function loadVoices() {
+                const voices = synth.getVoices();
+                
+                // Find male and female voices (approximation based on voice names)
+                maleVoice = voices.find(voice => 
+                    voice.name.includes('Male') || 
+                    voice.name.includes('male') || 
+                    voice.name.includes('David') ||
+                    voice.name.includes('Alex') ||
+                    voice.name.includes('Daniel')
+                );
+                
+                femaleVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.includes('female') || 
+                    voice.name.includes('Karen') ||
+                    voice.name.includes('Samantha') ||
+                    voice.name.includes('Monica')
+                );
+                
+                // If specific voices not found, use defaults
+                if (!maleVoice && voices.length > 0) {
+                    maleVoice = voices[0];
+                }
+                
+                if (!femaleVoice && voices.length > 1) {
+                    femaleVoice = voices[1];
+                } else if (!femaleVoice && voices.length > 0) {
+                    femaleVoice = voices[0];
+                }
+                
+                // Default to male voice
+                selectedVoice = maleVoice;
+            }
+            
+            // Load voices when they're ready
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Initial load
+            loadVoices();
+            
+            // Set voice buttons
+            document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+                selectedVoice = maleVoice;
+                alert('Lalaking boses ang napili.');
+            });
+            
+            document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+                selectedVoice = femaleVoice;
+                alert('Babaying boses ang napili.');
+            });
+            
+            // Add click event to word cells
+            const wordCells = document.querySelectorAll('.word-cell');
+            
+            wordCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    const voiceIndicator = this.parentElement.nextElementSibling.nextElementSibling.querySelector('.voice-indicator');
+                    
+                    // Cancel any ongoing speech
+                    synth.cancel();
+                    
+                    // Create utterance
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'tl-PH'; // Tagalog language
+                    utterance.rate = 0.9; // Slightly slower for clarity
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+                    
+                    // Set selected voice
+                    if (selectedVoice) {
+                        utterance.voice = selectedVoice;
+                    }
+                    
+                    // Add visual indicator
+                    if (selectedVoice === maleVoice) {
+                        voiceIndicator.classList.add('speaking-male');
+                        voiceIndicator.classList.remove('speaking-female');
+                    } else {
+                        voiceIndicator.classList.add('speaking-female');
+                        voiceIndicator.classList.remove('speaking-male');
+                    }
+                    
+                    // Handle speech events
+                    utterance.onstart = function() {
+                        console.log('Nagsisimula ang pagsasalita: ' + text);
+                    };
+                    
+                    utterance.onend = function() {
+                        voiceIndicator.classList.remove('speaking-male', 'speaking-female');
+                        console.log('Natapos ang pagsasalita: ' + text);
+                    };
+                    
+                    utterance.onerror = function(event) {
+                        voiceIndicator.classList.remove('speaking-male', 'speaking-female');
+                        console.error('Error sa pagsasalita: ' + event.error);
+                    };
+                    
+                    // Speak the text
+                    synth.speak(utterance);
+                });
+            });
+        } else {
+            alert('Ang iyong browser ay hindi suportado ang speech synthesis. Mangyaring gamitin ang modernong browser.');
+        }
+    </script>
+</body>
+</html>
